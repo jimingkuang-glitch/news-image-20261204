@@ -36,25 +36,26 @@ No story was invented. All six stories were reported on 4 December 2026.
 
 ## Build
 
-Pure Python 3 standard library only (`main.py`): a stroke-font renderer draws a
-1024x1024 newspaper front page (2 columns x 3 stories) and writes `entry.png`.
-No network, no randomness, no clock — two runs are byte-identical (verified by
-sha256 comparison; see self-test below).
+Pure Python 3 standard library only (`main.py`): a hand-built 5x7 pixel
+font on an RGB raster draws a 1024x1024 newspaper front page ("THE DAILY
+WIRE": masthead, date bar, 2 columns x 3 story cards with colour-coded
+section kickers) and writes `entry.png` via a small zlib/struct PNG
+encoder. No network, no randomness, no clock — two runs are
+byte-identical (verified by sha256 comparison; see self-test below).
 
 ```sh
 MAKEFUN_OUTPUT_DIR=out python3 main.py
 ```
 
-## Self-test (2026-12-05)
+## Self-test (2026-12-06, rewritten build)
 
-- Ran `main.py` twice into separate output dirs; sha256 hashes identical.
-- `entry.png` is 1024x1024 and under 1 MiB.
-- Opened the image and checked: masthead date "FRIDAY 4 DECEMBER 2026", all six
-  headlines and summaries legible, no overlapping text, icons render in their tinted
-  panels, footer sources line fits on one line.
+- Ran `main.py` twice into separate output dirs; sha256 hashes identical
+  (2bddd63e...), `entry.png` is 1024x1024 and 19,712 bytes (< 1 MiB).
+- Opened the image and checked: masthead date "FRIDAY, 4 DECEMBER 2026"
+  (4 Dec 2026 was a Friday), all six headlines and summaries legible, no
+  overlapping text, footer sources line fits on one line.
 
 ## Status
 
-Local repo complete and committed. NOT pushed to GitHub and NOT submitted on
-make.fun: submission needs the user to first create the empty public GitHub repo
-`news-image-20261204` (owner `jimingkuang-glitch`); a later run pushes and submits.
+Pushed to GitHub (jimingkuang-glitch/news-image-20261204) and being
+submitted on make.fun on 2026-12-06, ahead of the 08:00 CST deadline.
